@@ -54,9 +54,10 @@ export default function Home() {
   const selectedKehadiranLabel = kehadiranOptions.find(option => option.value === formData.kehadiran)?.label;
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#FAFAFA] to-[#F0F0F0] p-6 font-['Lato',_sans-serif]">
+    <main className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#FAFAFA] to-[#F0F0F0] p-6">
       <div className="max-w-md w-full bg-white rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.06)] p-10 sm:p-12 transition-all duration-500">
         
+        {/* Bagian Judul (Kembali ke gaya asli Playfair Display & Uppercase) */}
         <div className="text-center mb-12">
           <h1 className="font-['Playfair_Display',_serif] text-3xl sm:text-4xl font-normal text-gray-800 tracking-[0.15em] uppercase">
             Devin's Birthday
@@ -74,19 +75,18 @@ export default function Home() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
               </svg>
             </div>
-            <p className="text-xl font-['Playfair_Display',_serif] text-gray-800 tracking-wide mb-2">Terima Kasih!</p>
+            <p className="text-xl font-semibold text-gray-800 tracking-wide mb-2">Terima Kasih!</p>
             <p className="text-sm text-gray-500 font-light leading-relaxed">
               Konfirmasi kehadiran Anda telah kami terima dengan baik.
             </p>
           </div>
         ) : (
-          /* Form Section */
-          <form onSubmit={handleSubmit} className="space-y-8">
+          /* Bagian Form (Tetap menggunakan gaya default bersih dan rapi) */
+          <form onSubmit={handleSubmit} className="space-y-6">
             
-            {/* Input Nama */}
             <div className="relative">
-              <label className="block text-[10px] font-bold text-gray-400 mb-2 tracking-[0.2em] uppercase">
-                Nama Lengkap
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Nama
               </label>
               <input 
                 type="text" 
@@ -95,23 +95,21 @@ export default function Home() {
                 value={formData.nama}
                 onChange={handleChange}
                 placeholder="Masukkan nama Anda" 
-                className="w-full px-0 py-2 border-b border-gray-200 focus:outline-none focus:border-[#89CFF0] text-gray-700 text-sm tracking-wide placeholder:text-gray-300 placeholder:font-light bg-transparent transition-colors duration-300 focus:ring-0" 
+                className="w-full px-0 py-2 border-b border-gray-200 focus:outline-none focus:border-[#89CFF0] text-gray-700 text-sm placeholder:text-gray-400 bg-transparent transition-colors duration-300 focus:ring-0" 
               />
             </div>
 
             <div className="relative">
-              <label className="block text-[10px] font-bold text-gray-400 mb-2 tracking-[0.2em] uppercase">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
                 Konfirmasi Kehadiran
               </label>
               <div className="relative">
                 <button
                   type="button"
-                  className={`w-full px-4 py-2.5 border border-gray-200 rounded-lg text-left text-sm tracking-wide bg-transparent transition-colors duration-300 cursor-pointer focus:outline-none ${isDropdownOpen ? 'border-[#89CFF0] ring-2 ring-[#89CFF0]/20' : 'focus:border-[#89CFF0]'} flex items-center justify-between`}
+                  className={`w-full px-4 py-2.5 border border-gray-200 rounded-lg text-left text-sm bg-transparent transition-colors duration-300 cursor-pointer focus:outline-none ${isDropdownOpen ? 'border-[#89CFF0] ring-2 ring-[#89CFF0]/20' : 'focus:border-[#89CFF0]'} flex items-center justify-between`}
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                  aria-haspopup="listbox"
-                  aria-expanded={isDropdownOpen}
                 >
-                  <span className={formData.kehadiran === "" ? "text-gray-300" : "text-gray-700"}>
+                  <span className={formData.kehadiran === "" ? "text-gray-400" : "text-gray-700"}>
                     {selectedKehadiranLabel}
                   </span>
                   <svg className={`h-4 w-4 text-gray-400 transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : ''}`} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -120,16 +118,11 @@ export default function Home() {
                 </button>
 
                 {isDropdownOpen && (
-                  <ul
-                    className="absolute z-10 w-full mt-2 bg-white border border-gray-100 rounded-lg shadow-xl shadow-gray-100 max-h-60 overflow-auto focus:outline-none text-sm transition-all duration-300 origin-top"
-                    role="listbox"
-                  >
+                  <ul className="absolute z-10 w-full mt-2 bg-white border border-gray-100 rounded-lg shadow-xl shadow-gray-100 max-h-60 overflow-auto focus:outline-none text-sm transition-all duration-300 origin-top">
                     {kehadiranOptions.map((option, index) => (
                       <li
                         key={index}
                         className={`px-4 py-2.5 cursor-pointer flex items-center justify-between group ${formData.kehadiran === option.value ? 'bg-[#89CFF0]/10 text-[#89CFF0]' : 'text-gray-700'} hover:bg-gray-50`}
-                        role="option"
-                        aria-selected={formData.kehadiran === option.value}
                         onClick={() => {
                           setFormData({ ...formData, kehadiran: option.value });
                           setIsDropdownOpen(false);
@@ -149,8 +142,8 @@ export default function Home() {
             </div>
 
             <div className="relative">
-              <label className="block text-[10px] font-bold text-gray-400 mb-2 tracking-[0.2em] uppercase">
-                Pesan Rahasia (Opsional)
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Ucapan Ultah (Opsional)
               </label>
               <textarea 
                 name="ucapan"
@@ -158,15 +151,15 @@ export default function Home() {
                 onChange={handleChange}
                 placeholder="Tulis ucapan spesialmu di sini..." 
                 rows={3} 
-                className="w-full px-0 py-2 border-b border-gray-200 focus:outline-none focus:border-[#89CFF0] text-gray-700 text-sm tracking-wide placeholder:text-gray-300 placeholder:font-light bg-transparent transition-colors duration-300 focus:ring-0 resize-none"
+                className="w-full px-0 py-2 border-b border-gray-200 focus:outline-none focus:border-[#89CFF0] text-gray-700 text-sm placeholder:text-gray-400 bg-transparent transition-colors duration-300 focus:ring-0 resize-none"
               />
             </div>
 
-            <div className="pt-4">
+            <div className="pt-6">
               <button 
                 type="submit" 
                 disabled={loading}
-                className="w-full bg-[#89CFF0] text-white text-[11px] font-bold py-4 rounded-full hover:bg-[#89CFF0] hover:shadow-[0_8px_20px_-6px_rgba(218,165,32,0.6)] transition-all duration-300 tracking-[0.2em] uppercase disabled:opacity-70 disabled:hover:shadow-none"
+                className="w-full bg-[#89CFF0] text-white text-sm font-semibold py-3.5 rounded-xl hover:bg-[#7bc0e3] transition-all duration-300 disabled:opacity-70"
               >
                 {loading ? "Mengirim..." : "Kirim RSVP"}
               </button>
